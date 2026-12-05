@@ -4,7 +4,7 @@ using namespace std;
 
 int main() {
 
-    // Deklarasi array menu
+    
     string nama[5] = {"Soto", "Rawon", "Pecel", "Teh", "Kopi"};
 
     int harga[5] = {15000, 20000, 10000, 3000, 5000};
@@ -15,7 +15,7 @@ int main() {
 
     int jumlah[5];
 
-    // Deklarasi variabel
+    
     int total, berat, kalori;
     int diskon, totalBayar;
     int bayar, kembalian;
@@ -24,7 +24,7 @@ int main() {
 
     do {
 
-        // Reset data pesanan
+        
         total = 0;
         berat = 0;
         kalori = 0;
@@ -37,7 +37,7 @@ int main() {
             jumlah[i] = 0;
         }
 
-        // Menampilkan menu
+        
         cout << "\n====================================" << endl;
         cout << "          MENU RESTORAN" << endl;
         cout << "====================================" << endl;
@@ -63,7 +63,7 @@ int main() {
 
         cout << "====================================" << endl;
 
-        // Input pesanan
+        
         cout << "\nMasukkan jumlah pesanan" << endl;
         cout << "(Masukkan 0 jika tidak memesan)" << endl;
 
@@ -72,7 +72,7 @@ int main() {
             cin >> jumlah[i];
         }
 
-        // Menghitung total harga, berat, dan kalori
+       
         for (int i = 0; i < 5; i++) {
 
             total += jumlah[i] * harga[i];
@@ -83,7 +83,7 @@ int main() {
 
         }
 
-        // Menghitung diskon
+        
         if (total > 100000) {
             diskon = total * 1 / 100;
         }
@@ -91,10 +91,10 @@ int main() {
             diskon = 0;
         }
 
-        // Menghitung total setelah diskon
+       
         totalBayar = total - diskon;
 
-        // Menampilkan struk
+        
         cout << "\n====================================" << endl;
         cout << "          STRUK PEMBELIAN" << endl;
         cout << "====================================" << endl;
@@ -131,11 +131,11 @@ int main() {
 
         cout << "------------------------------------" << endl;
 
-        // Input pembayaran
+        
         cout << "Uang Pembayaran : Rp";
         cin >> bayar;
 
-        // Pengecekan pembayaran
+        
         if (bayar >= totalBayar) {
 
             kembalian = bayar - totalBayar;
@@ -157,7 +157,7 @@ int main() {
         cout << "       TERIMA KASIH TELAH MEMESAN" << endl;
         cout << "====================================" << endl;
 
-        // Pemesanan ulang
+        
         cout << "\nApakah ingin memesan lagi? (Y/N): ";
         cin >> ulang;
 
