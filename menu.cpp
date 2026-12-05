@@ -1,0 +1,169 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+
+    // Deklarasi array menu
+    string nama[5] = {"Soto", "Rawon", "Pecel", "Teh", "Kopi"};
+
+    int harga[5] = {15000, 20000, 10000, 3000, 5000};
+
+    int beratMenu[5] = {300, 350, 250, 200, 200};
+
+    int kaloriMenu[5] = {300, 400, 350, 50, 70};
+
+    int jumlah[5];
+
+    // Deklarasi variabel
+    int total, berat, kalori;
+    int diskon, totalBayar;
+    int bayar, kembalian;
+
+    char ulang;
+
+    do {
+
+        // Reset data pesanan
+        total = 0;
+        berat = 0;
+        kalori = 0;
+        diskon = 0;
+        totalBayar = 0;
+        bayar = 0;
+        kembalian = 0;
+
+        for (int i = 0; i < 5; i++) {
+            jumlah[i] = 0;
+        }
+
+        // Menampilkan menu
+        cout << "\n====================================" << endl;
+        cout << "          MENU RESTORAN" << endl;
+        cout << "====================================" << endl;
+
+        cout << "\n--- MAKANAN ---" << endl;
+
+        cout << "1. Soto  : Rp15.000 (300 gram | 300 kkal)" << endl;
+        cout << "   Soto adalah makanan berkuah dengan potongan ayam, bihun, dan sayuran." << endl;
+
+        cout << "\n2. Rawon : Rp20.000 (350 gram | 400 kkal)" << endl;
+        cout << "   Rawon adalah makanan berkuah hitam khas Jawa Timur dengan daging sapi." << endl;
+
+        cout << "\n3. Pecel : Rp10.000 (250 gram | 350 kkal)" << endl;
+        cout << "   Pecel adalah makanan berupa sayuran rebus dengan bumbu kacang." << endl;
+
+        cout << "\n--- MINUMAN ---" << endl;
+
+        cout << "4. Teh   : Rp3.000 (200 gram | 50 kkal)" << endl;
+        cout << "   Teh adalah minuman dari seduhan daun teh." << endl;
+
+        cout << "\n5. Kopi  : Rp5.000 (200 gram | 70 kkal)" << endl;
+        cout << "   Kopi adalah minuman dari biji kopi." << endl;
+
+        cout << "====================================" << endl;
+
+        // Input pesanan
+        cout << "\nMasukkan jumlah pesanan" << endl;
+        cout << "(Masukkan 0 jika tidak memesan)" << endl;
+
+        for (int i = 0; i < 5; i++) {
+            cout << "Jumlah " << nama[i] << " : ";
+            cin >> jumlah[i];
+        }
+
+        // Menghitung total harga, berat, dan kalori
+        for (int i = 0; i < 5; i++) {
+
+            total += jumlah[i] * harga[i];
+
+            berat += jumlah[i] * beratMenu[i];
+
+            kalori += jumlah[i] * kaloriMenu[i];
+
+        }
+
+        // Menghitung diskon
+        if (total > 100000) {
+            diskon = total * 1 / 100;
+        }
+        else {
+            diskon = 0;
+        }
+
+        // Menghitung total setelah diskon
+        totalBayar = total - diskon;
+
+        // Menampilkan struk
+        cout << "\n====================================" << endl;
+        cout << "          STRUK PEMBELIAN" << endl;
+        cout << "====================================" << endl;
+
+        cout << "\n--- DETAIL PESANAN ---" << endl;
+
+        for (int i = 0; i < 5; i++) {
+
+            if (i < 3) {
+                cout << nama[i] << " : " << jumlah[i] << " porsi" << endl;
+            }
+            else {
+                cout << nama[i] << " : " << jumlah[i] << " gelas" << endl;
+            }
+
+        }
+
+        cout << "\n--- TOTAL KONSUMSI ---" << endl;
+        cout << "Total Berat  : " << berat << " gram" << endl;
+        cout << "Total Kalori : " << kalori << " kkal" << endl;
+
+        cout << "\n--- RINCIAN HARGA ---" << endl;
+
+        for (int i = 0; i < 5; i++) {
+            cout << "Harga " << nama[i] << " : Rp"
+                 << jumlah[i] * harga[i] << endl;
+        }
+
+        cout << "------------------------------------" << endl;
+
+        cout << "Total Belanja : Rp" << total << endl;
+        cout << "Diskon (1%)   : Rp" << diskon << endl;
+        cout << "Total Bayar   : Rp" << totalBayar << endl;
+
+        cout << "------------------------------------" << endl;
+
+        // Input pembayaran
+        cout << "Uang Pembayaran : Rp";
+        cin >> bayar;
+
+        // Pengecekan pembayaran
+        if (bayar >= totalBayar) {
+
+            kembalian = bayar - totalBayar;
+
+            cout << "Kembalian       : Rp" << kembalian << endl;
+            cout << "Status          : Pembayaran berhasil" << endl;
+
+        }
+        else {
+
+            cout << "Uang Kurang     : Rp"
+                 << totalBayar - bayar << endl;
+
+            cout << "Status          : Pembayaran belum lunas" << endl;
+
+        }
+
+        cout << "====================================" << endl;
+        cout << "       TERIMA KASIH TELAH MEMESAN" << endl;
+        cout << "====================================" << endl;
+
+        // Pemesanan ulang
+        cout << "\nApakah ingin memesan lagi? (Y/N): ";
+        cin >> ulang;
+
+    } while (ulang == 'Y' || ulang == 'y');
+
+    cout << "\nTerima kasih sudah memesan!" << endl;
+
+    return 0;
+}
